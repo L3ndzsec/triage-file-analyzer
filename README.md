@@ -1,3 +1,18 @@
+```
+    _______ __        ______     _                
+   / ____(_) /__     /_  __/____(_)___ _____ ____ 
+  / /_  / / / _ \     / / / ___/ / __ `/ __ `/ _ \
+ / __/ / / /  __/    / / / /  / / /_/ / /_/ /  __/
+/_/   /_/_/\___/    /_/ /_/  /_/\__,_/\__, /\___/ 
+                                     /____/       
+    ___                __                     
+   /   |  ____  ____ _/ /_  ______  ___  _____
+  / /| | / __ \/ __ `/ / / / /_  / / _ \/ ___/
+ / ___ |/ / / / /_/ / / /_/ / / /_/  __/ /    
+/_/  |_/_/ /_/\__,_/_/\__, / /___/\___/_/     
+                     /____/                   
+```
+
 # File Triage Analyzer
 
 File Triage Analyzer is a static, browser-only web application for defensive triage of Windows PE binaries, PDF files, and Microsoft Office documents. It identifies suspicious characteristics without uploading, executing, or opening the selected file in its native application.
