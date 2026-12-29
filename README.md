@@ -71,16 +71,6 @@ The minified browser engine includes its ZIP decompression implementation. No ru
 
 Every finding has a displayed severity, reason, evidence, and category. High findings add 6 points, medium 3, low 1, and informational 0. The total maps to no notable indicators, low suspicion, medium suspicion, or high suspicion. This is a review-prioritization score—not a malware probability.
 
-## Tests
-
-If Node.js is installed, run:
-
-```bat
-node tests\test.js
-```
-
-The tests load the shipped minified engine and create synthetic PE, PDF, OOXML, OLE-signature, and unknown files entirely in memory. They also verify that the production page has no backend API dependency.
-
 ## Project structure
 
 ```text
@@ -102,8 +92,6 @@ Triage File Analyzer/
 ├── README.md
 └── suspicious_file_analyzer_prompt.md
 ```
-
-The production JavaScript and CSS are minified, no source maps are shipped, and the Python backend from the earlier version has been removed.
 
 ## Limitations
 
