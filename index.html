@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Browser-only static triage for suspicious Windows binaries, PDF files, and Microsoft Office documents.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>File Triage Analyzer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="File Triage Analyzer home"><span class="brand-mark">FT</span><span><strong>File Triage Analyzer</strong><small>Browser-only static triage</small></span></a>
+    <div class="privacy-badge"><span></span>File stays in this browser</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DEFENSIVE FILE INTELLIGENCE</p>
+        <h1>Inspect the structure.<br><em>Question the contents.</em></h1>
+        <p class="lede">Analyze Windows binaries, PDFs, and Office documents without executing or uploading them. Detection follows file signatures and internal structure—not the filename extension.</p>
+        <div class="trust-row"><span>Content-first detection</span><span>Local SHA-256</span><span>Zero execution</span></div>
+      </div>
+      <div class="hero-art"><img src="assets/hero.svg" alt="A digital document moving through a cybersecurity scanning frame"><div class="art-note"><strong>LOCAL STATIC SCAN</strong><span>Structure · strings · indicators</span></div></div>
+    </section>
+
+    <section class="workspace" aria-labelledby="analysis-title">
+      <div class="section-heading"><div><p class="section-label">ANALYSIS CONSOLE</p><h2 id="analysis-title">Select a file to inspect</h2></div><div class="section-heading-actions"><p class="section-note">Maximum 100 MB · PE · PDF · OOXML · OLE</p><button id="import-button" class="button secondary" type="button">Import JSON Report</button><input id="report-input" type="file" accept=".json,application/json" hidden></div></div>
+      <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Choose a file or drag one here">
+        <input id="file-input" type="file" hidden>
+        <div class="upload-symbol" aria-hidden="true">↑</div>
+        <div class="drop-copy"><strong>Drop any file here</strong><span>The extension is ignored during detection.</span></div>
+        <button id="upload-button" class="button primary" type="button">Upload File</button>
+      </div>
+
+      <article id="file-card" class="file-card" hidden>
+        <div class="file-icon" aria-hidden="true">FILE</div>
+        <div class="file-identity"><span>Selected file</span><strong id="file-name"></strong><p><b id="file-size"></b><i aria-hidden="true"></i><b id="file-type">Reading structure…</b></p></div>
+        <div class="detection-confidence"><span>Detection confidence</span><strong id="file-confidence">Checking</strong></div>
+      </article>
+
+      <div id="message" class="message" role="alert" hidden></div>
+      <div class="actions"><button id="clear-button" class="button secondary" type="button" disabled>Clear</button><p><span></span>Processed in memory. Nothing is uploaded.</p><button id="analyze-button" class="button primary wide" type="button" disabled>Analyze <b aria-hidden="true">→</b></button></div>
+    </section>
+
+    <section id="progress" class="progress" aria-live="polite" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <div><p class="section-label">BROWSER ANALYSIS IN PROGRESS</p><h2 id="progress-title">Reading file structure…</h2><div class="progress-track"><span id="progress-bar"></span></div><p id="progress-note">No code from the selected file is being executed.</p></div>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="report-title" hidden>
+      <div class="report-heading"><div><p class="section-label">ANALYSIS COMPLETE</p><h2 id="report-title">Static triage report</h2></div><button id="export-button" class="button secondary" type="button">Export JSON</button></div>
+      <nav class="tabs" aria-label="Report sections">
+        <button class="tab active" data-tab="summary" type="button">Summary</button>
+        <button class="tab" data-tab="findings" type="button">Findings <span id="finding-count">0</span></button>
+        <button class="tab" data-tab="details" type="button">Format details</button>
+        <button class="tab" data-tab="raw" type="button">Expanded data</button>
+      </nav>
+      <div id="tab-summary" class="tab-panel"></div>
+      <div id="tab-findings" class="tab-panel" hidden></div>
+      <div id="tab-details" class="tab-panel" hidden></div>
+      <div id="tab-raw" class="tab-panel" hidden></div>
+    </section>
+  </main>
+
+  <footer><p>Browser-only defensive static analysis</p><p><a href="https://github.com/L3ndzsec" target="_blank" rel="noopener noreferrer" style="color:#8299a2;text-decoration:none;border-bottom:1px solid #8299a2;padding-bottom:1px;font-size:.65rem;">github.com/L3ndzsec</a></p><p>Indicators are not a malware verdict.</p></footer>
+  <noscript>This application requires JavaScript because all file analysis runs locally inside the browser.</noscript>
+  <script src="assets/engine.min.js"></script>
+  <script src="assets/app.min.js"></script>
+  <script src="assets/hashes.js"></script>
+</body>
+</html>
